@@ -27,4 +27,9 @@ app.get('/',(req,res)=>{
     res.send('API WORKING')
 })
 
+// Simple health check route to keep Render and MongoDB awake
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'Active', message: 'BookMyDoctor server is alive' });
+});
+
 app.listen(port, ()=> console.log("Server Started",port))
